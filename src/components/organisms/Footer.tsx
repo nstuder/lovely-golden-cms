@@ -1,5 +1,5 @@
 import type { Configuration } from '@/cms/payload-types'
-import { Image } from '@/components/atoms'
+import { Image, SiteLink } from '@/components/atoms'
 
 /**
  * The footnote from the CMS without a leading copyright sign, year or
@@ -19,7 +19,7 @@ export const Footer = ({ configuration }: { configuration: Configuration }) => (
     <footer className="mt-16 bg-plum/95 px-4 pt-10 pb-6 text-white">
         <div className="container-page flex items-center justify-evenly gap-4">
             {configuration.clubs?.map((club, i) => (
-                <a
+                <SiteLink
                     key={club.id ?? i}
                     href={club.link ?? undefined}
                     className="flex h-14 w-1/5 max-w-36 items-center justify-center transition-opacity hover:opacity-80 sm:h-20"
@@ -30,19 +30,19 @@ export const Footer = ({ configuration }: { configuration: Configuration }) => (
                         sizes="(min-width: 768px) 144px, 20vw"
                         className="max-h-full w-auto"
                     />
-                </a>
+                </SiteLink>
             ))}
         </div>
         <div className="container-page mt-8 border-t border-white/20 pt-5 text-center text-sm text-white/90">
             © {new Date().getFullYear()}{' '}
             {stripCopyright(configuration.footnote)}
             <span aria-hidden="true"> · </span>
-            <a
+            <SiteLink
                 className="underline underline-offset-2 hover:text-white"
                 href="/datenschutz"
             >
                 Datenschutz
-            </a>
+            </SiteLink>
         </div>
     </footer>
 )

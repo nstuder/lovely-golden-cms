@@ -1,3 +1,5 @@
+import { SiteLink } from '@/components/atoms'
+
 type Props = { label: string; href?: string; active?: boolean }
 
 /** Link style of the main navigation (also used in dropdowns on mobile). */
@@ -10,7 +12,7 @@ export const NAV_ACTIVE_CLASS = 'bg-white/20 text-white'
 /** Simple entry of the main navigation. */
 export const NavLink = ({ label, href, active }: Props) => (
     <li>
-        <a
+        <SiteLink
             className={
                 active
                     ? `${NAV_LINK_CLASS} ${NAV_ACTIVE_CLASS}`
@@ -20,6 +22,6 @@ export const NavLink = ({ label, href, active }: Props) => (
             aria-current={active ? 'page' : undefined}
         >
             {label}
-        </a>
+        </SiteLink>
     </li>
 )

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Configuration, Navigation } from '@/cms/payload-types'
+import { ScrollToTop } from '@/components/behaviors/ScrollToTop'
 import { BackToTop, Footer, Header } from '@/components/organisms'
 
 type Props = {
@@ -21,5 +22,6 @@ export const SiteTemplate = ({
         </main>
         <Footer configuration={configuration} />
         <BackToTop />
+        <ScrollToTop />
     </>
 )

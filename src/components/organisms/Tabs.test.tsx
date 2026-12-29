@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { compactTabs } from './tab'
 import { Tabs } from './Tabs'
@@ -64,5 +64,25 @@ describe('compactTabs', () => {
     it('drops disabled tabs', () => {
         const tab = { id: 'a', label: 'A', content: null }
         expect(compactTabs([tab, false, null, undefined])).toEqual([tab])
+    })
+
+    it('follows hash changes by links, ignoring upper and lower case', () => {
+        render(
+            <Tabs
+                tabs={[
+                    { id: 'Ahnentafel', label: 'Ahnentafel', content: 'a' },
+                    { id: 'Wurftagebuch', label: 'Wurftagebuch', content: 'b' },
+                ]}
+            />
+        )
+        fireEvent.click(screen.getByRole('tab', { name: 'Ahnentafel' }))
+        act(() => {
+            history.replaceState(null, '', '#wurftagebuch')
+            window.dispatchEvent(new Event('hashchange'))
+        })
+        expect(
+            screen.getByRole('tab', { name: 'Wurftagebuch' })
+        ).toHaveAttribute('aria-selected', 'true')
+        history.replaceState(null, '', '/')
     })
 })

@@ -1,5 +1,5 @@
 import type { Media } from '@/cms/payload-types'
-import { Image } from '@/components/atoms'
+import { Image, SiteLink } from '@/components/atoms'
 
 type Props = {
     href?: string | null
@@ -11,7 +11,7 @@ type Props = {
 
 /** Linked image with title, used in the dog and litter overviews. */
 export const TeaserCard = ({ href, title, image, priority }: Props) => (
-    <a
+    <SiteLink
         href={href ?? undefined}
         className="group block overflow-hidden rounded-xl bg-white/70 shadow-lg transition-shadow group-hover:shadow-2xl"
         aria-label={title ?? undefined}
@@ -25,5 +25,5 @@ export const TeaserCard = ({ href, title, image, priority }: Props) => (
             />
         </div>
         <h3 className="my-0 px-4 py-4">{title}</h3>
-    </a>
+    </SiteLink>
 )

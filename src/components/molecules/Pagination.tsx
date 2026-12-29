@@ -1,3 +1,5 @@
+import { SiteLink } from '@/components/atoms'
+
 type Props = {
     totalPages: number
     /** highlighted page, none if undefined */
@@ -25,13 +27,13 @@ export const Pagination = ({
         <ul className="flex flex-wrap justify-center gap-2">
             {prevPage && (
                 <li>
-                    <a
+                    <SiteLink
                         className={IDLE}
                         href={`${basePath}/${prevPage}`}
                         aria-label="Vorherige Seite"
                     >
                         <span aria-hidden="true">&laquo;</span>
-                    </a>
+                    </SiteLink>
                 </li>
             )}
             {Array.from({ length: totalPages }, (_, index) => {
@@ -39,26 +41,26 @@ export const Pagination = ({
                 const isActive = number === activePage
                 return (
                     <li key={number}>
-                        <a
+                        <SiteLink
                             className={isActive ? ACTIVE : IDLE}
                             href={`${basePath}/${number}`}
                             aria-label={`Seite ${number}`}
                             aria-current={isActive ? 'page' : undefined}
                         >
                             {number}
-                        </a>
+                        </SiteLink>
                     </li>
                 )
             })}
             {nextPage && (
                 <li>
-                    <a
+                    <SiteLink
                         className={IDLE}
                         href={`${basePath}/${nextPage}`}
                         aria-label="Nächste Seite"
                     >
                         <span aria-hidden="true">&raquo;</span>
-                    </a>
+                    </SiteLink>
                 </li>
             )}
         </ul>

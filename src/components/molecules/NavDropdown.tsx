@@ -1,7 +1,12 @@
 'use client'
 import { usePathname } from 'next/navigation'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import type { Navigation } from '@/cms/payload-types'
+import { SiteLink } from '@/components/atoms'
+import {
+    onLinkClick,
+    useOpenOnPage,
+} from '@/components/behaviors/useOpenOnPage'
 import { isActivePath, linkHref } from '@/lib/links'
 import { NAV_ACTIVE_CLASS, NAV_LINK_CLASS } from './NavLink'
 
@@ -16,7 +21,7 @@ type Props = { label: string; items?: SubItem[] | null }
  * indented list in the mobile menu. Closes on Escape and outside clicks.
  */
 export const NavDropdown = ({ label, items }: Props) => {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useOpenOnPage()
     const ref = useRef<HTMLLIElement>(null)
     const menuId = useId()
     const pathname = usePathname()
@@ -45,6 +50,8 @@ export const NavDropdown = ({ label, items }: Props) => {
             document.removeEventListener('click', onClick)
             document.removeEventListener('keydown', onKey)
         }
+        // setOpen only depends on the page, and another page closes the menu
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open])
 
     return (
@@ -68,12 +75,13 @@ export const NavDropdown = ({ label, items }: Props) => {
             </button>
             <ul
                 id={menuId}
+                onClick={onLinkClick(() => setOpen(false))}
                 hidden={!open}
                 className="pl-4 lg:absolute lg:top-full lg:left-0 lg:z-50 lg:mt-2 lg:min-w-52 lg:overflow-hidden lg:rounded-lg lg:bg-white lg:py-1 lg:pl-0 lg:shadow-xl"
             >
                 {links.map((link) => (
                     <li key={link.key}>
-                        <a
+                        <SiteLink
                             className={`block rounded-md px-3 py-2 transition-colors hover:bg-white/10 hover:text-white lg:rounded-none lg:px-4 lg:hover:bg-plum lg:hover:text-white ${
                                 link.active
                                     ? 'bg-white/20 font-semibold text-white lg:bg-plum-light lg:text-plum-dark'
@@ -83,7 +91,7 @@ export const NavDropdown = ({ label, items }: Props) => {
                             aria-current={link.active ? 'page' : undefined}
                         >
                             {link.label}
-                        </a>
+                        </SiteLink>
                     </li>
                 ))}
             </ul>

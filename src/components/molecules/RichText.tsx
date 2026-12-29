@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import type { Media } from '@/cms/payload-types'
-import { ResponsiveImage } from '@/components/atoms'
+import { ResponsiveImage, SiteLink } from '@/components/atoms'
 
 type SlateNode = {
     text?: string
@@ -98,7 +98,7 @@ const renderNode = (node: SlateNode, options: ImageOptions): ReactNode => {
             return isEmpty(node) ? (
                 children
             ) : (
-                <a href={safeHref(node.url)}>{children}</a>
+                <SiteLink href={safeHref(node.url)}>{children}</SiteLink>
             )
         case 'upload':
             return (

@@ -135,4 +135,16 @@ describe('Navigation', () => {
         ).toHaveAttribute('aria-current', 'page')
         pathname.current = '/'
     })
+
+    it('closes the mobile menu when another page is shown', () => {
+        pathname.current = '/'
+        const { rerender } = render(<Navigation items={[]} />)
+        const button = screen.getByRole('button', { name: 'Menü' })
+        fireEvent.click(button)
+        expect(button).toHaveAttribute('aria-expanded', 'true')
+        pathname.current = '/hunde'
+        rerender(<Navigation items={[]} />)
+        expect(button).toHaveAttribute('aria-expanded', 'false')
+        pathname.current = '/'
+    })
 })

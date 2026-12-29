@@ -1,5 +1,5 @@
 import type { Media } from '@/cms/payload-types'
-import { Image } from '@/components/atoms'
+import { Image, SiteLink } from '@/components/atoms'
 
 type Props = {
     href: string
@@ -11,7 +11,7 @@ type Props = {
 
 /** Linked cover image of a gallery (gallery overview). */
 export const GalleryTeaser = ({ href, title, image, priority }: Props) => (
-    <a
+    <SiteLink
         className="group block overflow-hidden rounded-xl bg-white/70 text-center shadow-lg transition-shadow group-hover:shadow-2xl"
         href={href}
     >
@@ -24,5 +24,5 @@ export const GalleryTeaser = ({ href, title, image, priority }: Props) => (
             />
         </div>
         <h2 className="my-0 px-4 py-4">{title}</h2>
-    </a>
+    </SiteLink>
 )

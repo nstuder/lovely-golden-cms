@@ -17,3 +17,10 @@ const read = () => {
 /** Decoded URL hash without `#`; empty while rendering on the server. */
 export const useLocationHash = () =>
     useSyncExternalStore(subscribe, read, () => '')
+
+/** Changes the hash without a new history entry and without scrolling. */
+export const replaceLocationHash = (hash: string) => {
+    history.replaceState(null, '', `#${encodeURIComponent(hash)}`)
+    // the browser only reports changes by links
+    window.dispatchEvent(new Event('hashchange'))
+}

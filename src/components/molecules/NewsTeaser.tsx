@@ -1,3 +1,4 @@
+import { SiteLink } from '@/components/atoms'
 import { toLocalDate } from '@/lib/format'
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
 /** One line "date + title" in the news box of the home page. */
 export const NewsTeaser = ({ title, publishedAt, link }: Props) => (
     <li>
-        <a
+        <SiteLink
             href={link || '/aktuelles'}
             className="flex flex-col gap-x-4 rounded-lg px-4 py-3 transition-colors hover:bg-plum-light sm:flex-row sm:items-baseline"
         >
@@ -18,6 +19,6 @@ export const NewsTeaser = ({ title, publishedAt, link }: Props) => (
                 {toLocalDate(publishedAt)}
             </strong>
             <span>{title}</span>
-        </a>
+        </SiteLink>
     </li>
 )

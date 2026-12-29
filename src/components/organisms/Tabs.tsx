@@ -1,6 +1,9 @@
 'use client'
-import { useState, type KeyboardEvent } from 'react'
-import { useLocationHash } from '@/components/behaviors/useLocationHash'
+import type { KeyboardEvent } from 'react'
+import {
+    replaceLocationHash,
+    useLocationHash,
+} from '@/components/behaviors/useLocationHash'
 import type { Tab } from './tab'
 
 const tabKey = (id: string) => `tab-${id}`
@@ -12,13 +15,13 @@ const tabKey = (id: string) => `tab-${id}`
  */
 export const Tabs = ({ tabs }: { tabs: Tab[] }) => {
     const hash = useLocationHash()
-    const [chosen, setChosen] = useState<string>()
-    const active =
-        chosen ?? tabs.find((tab) => tab.id === hash)?.id ?? tabs[0]?.id
+    const inHash = tabs.find(
+        (tab) => tab.id.toLowerCase() === hash.toLowerCase()
+    )
+    const active = (inHash ?? tabs[0])?.id
 
     const select = (id: string) => {
-        setChosen(id)
-        history.replaceState(null, '', `#${encodeURIComponent(id)}`)
+        replaceLocationHash(id)
     }
 
     const onKeyDown = (event: KeyboardEvent, i: number) => {

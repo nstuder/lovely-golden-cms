@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { internalSlug, isActivePath, linkHref } from './links'
+import { internalSlug, isActivePath, isPageLink, linkHref } from './links'
 
 describe('internalSlug', () => {
     it('returns the slug of a populated document', () => {
@@ -55,5 +55,32 @@ describe('isActivePath', () => {
         expect(isActivePath('/hunde', 'https://vdh.de')).toBe(false)
         expect(isActivePath(null, '/hunde')).toBe(false)
         expect(isActivePath('/hunde', undefined)).toBe(false)
+    })
+})
+
+describe('isPageLink', () => {
+    it.each([
+        '/',
+        '/hunde/summer',
+        '/wuerfe/f-wurf#Wurftagebuch',
+        '/galerie/2014',
+    ])('shows %s without reloading', (href) => {
+        expect(isPageLink(href)).toBe(true)
+    })
+
+    it.each([
+        'https://vdh.de',
+        '//vdh.de',
+        'mailto:a@b.de',
+        'tel:1',
+        '#inhalt',
+        '/admin',
+        '/api/media/file/a.pdf',
+        '/media/a.jpg',
+        '/sitemap.xml',
+        '',
+        undefined,
+    ])('leaves %s to the browser', (href) => {
+        expect(isPageLink(href)).toBe(false)
     })
 })

@@ -77,6 +77,20 @@
     }
 }
 
+/* next page is loading; invisible for fast answers */
+.pending-bar {
+    @apply pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-rose;
+    animation: pending 8s cubic-bezier(0.1, 0.7, 0.2, 1) 200ms both;
+}
+@keyframes pending {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(0.95);
+    }
+}
+
 /* content widths: text pages, wide pages (dog, litter), full width (galleries) */
 @utility container-page {
     @apply mx-auto w-full max-w-6xl px-4;

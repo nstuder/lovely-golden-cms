@@ -35,3 +35,16 @@ export const isActivePath = (
     if (target === '/') return path === '/'
     return path === target || path.startsWith(`${target}/`)
 }
+
+/**
+ * Whether a link leads to a page of this website, which can be shown without
+ * reloading. Not: other sites, the admin, uploads and other files.
+ */
+export const isPageLink = (href: string | null | undefined): href is string => {
+    if (!href || !/^\/(?!\/)/.test(href)) return false
+    const path = href.split(/[?#]/)[0]
+    return (
+        !/^\/(admin|api|assets|media|live-preview)(\/|$)/.test(path) &&
+        !/\.[a-z0-9]+$/i.test(path)
+    )
+}

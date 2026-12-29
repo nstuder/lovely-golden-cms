@@ -1,6 +1,8 @@
+import { SiteLink } from './SiteLink'
+
 /** Logo + name in the navigation bar, links to the home page. */
 export const Brand = () => (
-    <a
+    <SiteLink
         className="flex items-center gap-2 text-white transition-opacity hover:opacity-85"
         href="/"
         aria-label="Moments of Love Logo - Home"
@@ -15,5 +17,5 @@ export const Brand = () => (
         <span className="font-display text-3xl whitespace-nowrap">
             Moments of Love
         </span>
-    </a>
+    </SiteLink>
 )

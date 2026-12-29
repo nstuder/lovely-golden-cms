@@ -1,8 +1,12 @@
 'use client'
 import { usePathname } from 'next/navigation'
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { Navigation as NavigationType } from '@/cms/payload-types'
 import { Brand } from '@/components/atoms'
+import {
+    onLinkClick,
+    useOpenOnPage,
+} from '@/components/behaviors/useOpenOnPage'
 import { NavDropdown, NavLink } from '@/components/molecules'
 import { isActivePath, linkHref } from '@/lib/links'
 
@@ -10,7 +14,7 @@ type Item = NonNullable<NavigationType['items']>[number]
 
 /** Sticky navigation bar, collapsed into a menu button below `lg`. */
 export const Navigation = ({ items }: { items?: Item[] | null }) => {
-    const [open, setOpen] = useState(false)
+    const [open, setOpen] = useOpenOnPage()
     const menuId = useId()
     const pathname = usePathname()
 
@@ -52,6 +56,7 @@ export const Navigation = ({ items }: { items?: Item[] | null }) => {
                 </button>
                 <ul
                     id={menuId}
+                    onClick={onLinkClick(() => setOpen(false))}
                     className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 pb-3 lg:flex lg:w-auto lg:flex-row lg:items-center lg:pb-0`}
                 >
                     {items?.map((item, i) => {
