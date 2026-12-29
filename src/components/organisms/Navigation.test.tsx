@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Navigation } from './Navigation'
+
+const pathname = vi.hoisted(() => ({ current: '/' }))
+vi.mock('next/navigation', () => ({ usePathname: () => pathname.current }))
 
 describe('Navigation', () => {
     it('renders links and sub menus', () => {
@@ -88,5 +91,48 @@ describe('Navigation', () => {
             <Navigation items={[{ id: '1', label: 'Kaputt', type: null }]} />
         )
         expect(screen.queryByText('Kaputt')).not.toBeInTheDocument()
+    })
+
+    it('highlights the current page and the dropdown containing it', () => {
+        pathname.current = '/hunde/summer'
+        render(
+            <Navigation
+                items={[
+                    {
+                        id: '1',
+                        type: 'link',
+                        label: 'Home',
+                        linkType: 'external',
+                        pageExtern: '/',
+                    },
+                    {
+                        id: '2',
+                        type: 'subMenu',
+                        label: 'Zucht',
+                        subMenu: {
+                            items: [
+                                {
+                                    id: '3',
+                                    label: 'Unsere Hunde',
+                                    linkType: 'external',
+                                    slugExtern: '/hunde',
+                                },
+                            ],
+                        },
+                    },
+                ]}
+            />
+        )
+        expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute(
+            'aria-current'
+        )
+        expect(screen.getByRole('button', { name: 'Zucht' })).toHaveClass(
+            'bg-white/20'
+        )
+        fireEvent.click(screen.getByRole('button', { name: 'Zucht' }))
+        expect(
+            screen.getByRole('link', { name: 'Unsere Hunde' })
+        ).toHaveAttribute('aria-current', 'page')
+        pathname.current = '/'
     })
 })

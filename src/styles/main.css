@@ -60,6 +60,12 @@
         @apply text-lg;
     }
 
+    /* Tailwind 4 no longer sets this for buttons */
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-plum;
     }
@@ -85,7 +91,7 @@
 /* content blocks of a page: more air between text, images and pedigree */
 @utility blocks {
     & > * + * {
-        @apply mt-10 md:mt-14;
+        @apply mt-8 md:mt-14;
     }
 }
 

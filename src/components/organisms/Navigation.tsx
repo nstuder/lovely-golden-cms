@@ -1,9 +1,10 @@
 'use client'
+import { usePathname } from 'next/navigation'
 import { useId, useState } from 'react'
 import type { Navigation as NavigationType } from '@/cms/payload-types'
 import { Brand } from '@/components/atoms'
 import { NavDropdown, NavLink } from '@/components/molecules'
-import { linkHref } from '@/lib/links'
+import { isActivePath, linkHref } from '@/lib/links'
 
 type Item = NonNullable<NavigationType['items']>[number]
 
@@ -11,6 +12,7 @@ type Item = NonNullable<NavigationType['items']>[number]
 export const Navigation = ({ items }: { items?: Item[] | null }) => {
     const [open, setOpen] = useState(false)
     const menuId = useId()
+    const pathname = usePathname()
 
     return (
         <nav className="sticky top-0 z-40 bg-plum/95 shadow-md backdrop-blur">
@@ -55,15 +57,17 @@ export const Navigation = ({ items }: { items?: Item[] | null }) => {
                     {items?.map((item, i) => {
                         const key = item.id ?? i
                         if (item.type === 'link') {
+                            const href = linkHref(
+                                item.linkType,
+                                item.pageExtern,
+                                item.pageIntern
+                            )
                             return (
                                 <NavLink
                                     key={key}
                                     label={item.label}
-                                    href={linkHref(
-                                        item.linkType,
-                                        item.pageExtern,
-                                        item.pageIntern
-                                    )}
+                                    href={href}
+                                    active={isActivePath(pathname, href)}
                                 />
                             )
                         }

@@ -122,9 +122,19 @@ export const Gallery = ({ images }: { images?: Item[] | null }) => {
                             type="button"
                             onClick={close}
                             aria-label="Schließen"
-                            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white/15 text-2xl text-white hover:bg-white/30"
+                            className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-white/15 text-white hover:bg-white/30"
                         >
-                            ×
+                            <svg
+                                viewBox="0 0 24 24"
+                                className="size-6"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                                strokeLinecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M6 6l12 12M18 6 6 18" />
+                            </svg>
                         </button>
                         {items.length > 1 && (
                             <>

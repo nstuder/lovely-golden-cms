@@ -25,7 +25,7 @@ const ShowResults = ({ dog }: { dog: Dog }) => (
                     />
                 ))}
             </div>
-            <div className="md:col-span-8">
+            <div className="min-w-0 md:col-span-8">
                 <DataTable
                     headers={['Ort', 'Datum', 'Klasse', 'Beurteilung']}
                     rows={(dog.shows ?? []).map((show, i) => ({

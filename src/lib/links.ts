@@ -20,3 +20,18 @@ export const linkHref = (
     if (linkType === 'internal') return internalSlug(internal)
     return undefined
 }
+
+/**
+ * Whether a navigation target is the current page or one of its subpages
+ * (`/hunde` is active on `/hunde/summer`). The home page only on `/`.
+ */
+export const isActivePath = (
+    pathname: string | null | undefined,
+    href: string | undefined
+): boolean => {
+    if (!pathname || !href || !href.startsWith('/')) return false
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const target = href.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+    if (target === '/') return path === '/'
+    return path === target || path.startsWith(`${target}/`)
+}

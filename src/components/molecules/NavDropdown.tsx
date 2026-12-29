@@ -1,8 +1,9 @@
 'use client'
+import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Navigation } from '@/cms/payload-types'
-import { linkHref } from '@/lib/links'
-import { NAV_LINK_CLASS } from './NavLink'
+import { isActivePath, linkHref } from '@/lib/links'
+import { NAV_ACTIVE_CLASS, NAV_LINK_CLASS } from './NavLink'
 
 type SubItem = NonNullable<
     NonNullable<NonNullable<Navigation['items']>[number]['subMenu']>['items']
@@ -18,6 +19,17 @@ export const NavDropdown = ({ label, items }: Props) => {
     const [open, setOpen] = useState(false)
     const ref = useRef<HTMLLIElement>(null)
     const menuId = useId()
+    const pathname = usePathname()
+    const links = (items ?? []).map((item, i) => {
+        const href = linkHref(item.linkType, item.slugExtern, item.slugIntern)
+        return {
+            key: item.id ?? i,
+            label: item.label,
+            href,
+            active: isActivePath(pathname, href),
+        }
+    })
+    const containsActive = links.some((link) => link.active)
 
     useEffect(() => {
         if (!open) return
@@ -39,7 +51,7 @@ export const NavDropdown = ({ label, items }: Props) => {
         <li className="relative" ref={ref}>
             <button
                 type="button"
-                className={`${NAV_LINK_CLASS} flex w-full items-center gap-1`}
+                className={`${NAV_LINK_CLASS} ${containsActive ? NAV_ACTIVE_CLASS : ''} flex w-full items-center gap-1`}
                 aria-expanded={open}
                 aria-controls={menuId}
                 onClick={() => setOpen(!open)}
@@ -59,17 +71,18 @@ export const NavDropdown = ({ label, items }: Props) => {
                 hidden={!open}
                 className="pl-4 lg:absolute lg:top-full lg:left-0 lg:z-50 lg:mt-2 lg:min-w-52 lg:overflow-hidden lg:rounded-lg lg:bg-white lg:py-1 lg:pl-0 lg:shadow-xl"
             >
-                {items?.map((item, i) => (
-                    <li key={item.id ?? i}>
+                {links.map((link) => (
+                    <li key={link.key}>
                         <a
-                            className="block rounded-md px-3 py-2 text-white/90 transition-colors hover:bg-white/10 hover:text-white lg:rounded-none lg:px-4 lg:text-ink lg:hover:bg-plum lg:hover:text-white"
-                            href={linkHref(
-                                item.linkType,
-                                item.slugExtern,
-                                item.slugIntern
-                            )}
+                            className={`block rounded-md px-3 py-2 transition-colors hover:bg-white/10 hover:text-white lg:rounded-none lg:px-4 lg:hover:bg-plum lg:hover:text-white ${
+                                link.active
+                                    ? 'bg-white/20 font-semibold text-white lg:bg-plum-light lg:text-plum-dark'
+                                    : 'text-white/90 lg:text-ink'
+                            }`}
+                            href={link.href}
+                            aria-current={link.active ? 'page' : undefined}
                         >
-                            {item.label}
+                            {link.label}
                         </a>
                     </li>
                 ))}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { internalSlug, linkHref } from './links'
+import { internalSlug, isActivePath, linkHref } from './links'
 
 describe('internalSlug', () => {
     it('returns the slug of a populated document', () => {
@@ -35,5 +35,25 @@ describe('linkHref', () => {
 
     it('has no target without link type', () => {
         expect(linkHref(null, 'https://vdh.de', internal)).toBeUndefined()
+    })
+})
+
+describe('isActivePath', () => {
+    it('matches the page itself and its subpages', () => {
+        expect(isActivePath('/hunde', '/hunde')).toBe(true)
+        expect(isActivePath('/hunde/summer', '/hunde')).toBe(true)
+        expect(isActivePath('/hunde/', '/hunde#top')).toBe(true)
+        expect(isActivePath('/hundeschule', '/hunde')).toBe(false)
+    })
+
+    it('marks the home page only on /', () => {
+        expect(isActivePath('/', '/')).toBe(true)
+        expect(isActivePath('/hunde', '/')).toBe(false)
+    })
+
+    it('ignores external links and unknown paths', () => {
+        expect(isActivePath('/hunde', 'https://vdh.de')).toBe(false)
+        expect(isActivePath(null, '/hunde')).toBe(false)
+        expect(isActivePath('/hunde', undefined)).toBe(false)
     })
 })
