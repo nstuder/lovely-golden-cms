@@ -1,6 +1,7 @@
 'use client'
 import type { Configuration } from '@/cms/payload-types'
 import { CarouselButton, CarouselDots, Image } from '@/components/atoms'
+import { useAfterLoad } from '@/components/behaviors/useAfterLoad'
 import { useCarousel } from '@/components/behaviors/useCarousel'
 
 const INTERVAL = 6000
@@ -16,6 +17,9 @@ export const HeaderCarousel = ({
         slides.length,
         INTERVAL
     )
+
+    // the hidden slides must not compete with the visible content
+    const pageLoaded = useAfterLoad()
 
     return (
         <header
@@ -37,12 +41,14 @@ export const HeaderCarousel = ({
                         }`}
                         aria-hidden={i !== index}
                     >
-                        <Image
-                            image={item.image}
-                            className="block w-full"
-                            // largest visible image (LCP), the other slides can wait
-                            priority={i === 0}
-                        />
+                        {(i === 0 || i === index || pageLoaded) && (
+                            <Image
+                                image={item.image}
+                                className="block w-full"
+                                // largest visible image (LCP)
+                                priority={i === 0}
+                            />
+                        )}
                     </div>
                 ))}
             </div>
@@ -67,7 +73,7 @@ export const HeaderCarousel = ({
                         count={slides.length}
                         active={index}
                         onSelect={go}
-                        className="absolute inset-x-0 bottom-3 hidden sm:flex"
+                        className="absolute inset-x-0 bottom-1 hidden sm:flex"
                     />
                 </>
             )}

@@ -1,5 +1,6 @@
 import type { Gallery as GalleryData } from '@/cms/payload-types'
 import { Gallery } from '@/components/organisms'
+import { slimImages } from '@/lib/clientData'
 
 /** /galerie/<name>: one gallery. */
 export const GalleryDetailTemplate = ({
@@ -9,6 +10,6 @@ export const GalleryDetailTemplate = ({
 }) => (
     <section className="container-full">
         <h1>{gallery.name}</h1>
-        <Gallery images={gallery.gallery} />
+        <Gallery images={slimImages(gallery.gallery)} priority />
     </section>
 )

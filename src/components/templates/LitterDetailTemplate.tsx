@@ -67,7 +67,8 @@ export const LitterDetailTemplate = ({ litter }: { litter: Litter }) => (
                 <div className="md:col-span-8">
                     <Image
                         image={litter.collage}
-                        sizes="(min-width: 768px) 67vw, 100vw"
+                        priority
+                        sizes="(min-width: 1320px) 848px, (min-width: 768px) 67vw, 100vw"
                         className="w-full rounded-xl shadow-lg"
                     />
                 </div>

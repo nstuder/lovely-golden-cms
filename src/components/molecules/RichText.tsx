@@ -37,14 +37,40 @@ const renderLeaf = (node: SlateNode): ReactNode => {
     return node.text
 }
 
-const renderNodes = (nodes?: SlateNode[]): ReactNode =>
-    nodes?.map((node, i) => <Fragment key={i}>{renderNode(node)}</Fragment>)
+type ImageOptions = {
+    /** rendered width of uploads, see Image */
+    imageSizes?: string
+    /** upload to load right away (largest image at the top of a page) */
+    priorityNode?: SlateNode
+}
 
-const renderNode = (node: SlateNode): ReactNode => {
+const findUpload = (nodes?: SlateNode[]): SlateNode | undefined => {
+    for (const node of nodes ?? []) {
+        const found = node.type === 'upload' ? node : findUpload(node.children)
+        if (found) return found
+    }
+    return undefined
+}
+
+/** Links left over in the editor without any text can't be seen or clicked. */
+const isEmpty = (node: SlateNode): boolean =>
+    node.type !== 'upload' &&
+    !node.text?.trim() &&
+    (node.children ?? []).every(isEmpty)
+
+const renderNodes = (
+    nodes: SlateNode[] | undefined,
+    options: ImageOptions
+): ReactNode =>
+    nodes?.map((node, i) => (
+        <Fragment key={i}>{renderNode(node, options)}</Fragment>
+    ))
+
+const renderNode = (node: SlateNode, options: ImageOptions): ReactNode => {
     if (typeof node.text === 'string') {
         return node.text ? renderLeaf(node) : null
     }
-    const children = renderNodes(node.children)
+    const children = renderNodes(node.children, options)
     switch (node.type) {
         case 'h1':
             return <h1>{children}</h1>
@@ -69,9 +95,19 @@ const renderNode = (node: SlateNode): ReactNode => {
         case 'indent':
             return <p>{children}</p>
         case 'link':
-            return <a href={safeHref(node.url)}>{children}</a>
+            return isEmpty(node) ? (
+                children
+            ) : (
+                <a href={safeHref(node.url)}>{children}</a>
+            )
         case 'upload':
-            return <ResponsiveImage image={node.value} />
+            return (
+                <ResponsiveImage
+                    image={node.value}
+                    sizes={options.imageSizes}
+                    priority={node === options.priorityNode}
+                />
+            )
         case undefined:
             return <p>{children}</p>
         default:
@@ -79,8 +115,23 @@ const renderNode = (node: SlateNode): ReactNode => {
     }
 }
 
+type Props = {
+    content?: unknown
+    imageSizes?: string
+    /** content at the top of the page: load its first image right away */
+    priority?: boolean
+}
+
 /** Renders Slate rich text (ritchText.hbs). */
-export const RichText = ({ content }: { content?: unknown }) =>
-    Array.isArray(content) ? (
-        <div className="rich-text">{renderNodes(content as SlateNode[])}</div>
-    ) : null
+export const RichText = ({ content, imageSizes, priority }: Props) => {
+    if (!Array.isArray(content)) return null
+    const nodes = content as SlateNode[]
+    return (
+        <div className="rich-text">
+            {renderNodes(nodes, {
+                imageSizes,
+                priorityNode: priority ? findUpload(nodes) : undefined,
+            })}
+        </div>
+    )
+}

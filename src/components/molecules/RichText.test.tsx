@@ -119,4 +119,36 @@ describe('safeHref', () => {
         'java\tscript:alert(1)',
         'data:text/html,x',
     ])('drops %j', (url) => expect(safeHref(url)).toBeUndefined())
+
+    it('drops links without text, they have no name for screen readers', () => {
+        render(
+            <RichText
+                content={[
+                    { type: 'link', url: 'tel:1', children: [{ text: ' ' }] },
+                    {
+                        type: 'link',
+                        url: 'tel:2',
+                        children: [{ text: 'Anruf' }],
+                    },
+                ]}
+            />
+        )
+        expect(screen.getAllByRole('link')).toHaveLength(1)
+    })
+
+    it('loads only the first image right away with priority', () => {
+        const upload = (name: string) => ({
+            children: [
+                {
+                    type: 'upload',
+                    value: media(name),
+                    children: [{ text: '' }],
+                },
+            ],
+        })
+        render(<RichText content={[upload('a'), upload('b')]} priority />)
+        const [first, second] = screen.getAllByRole('img')
+        expect(first).toHaveAttribute('loading', 'eager')
+        expect(second).toHaveAttribute('loading', 'lazy')
+    })
 })

@@ -9,6 +9,7 @@ import {
     compactTabs,
     type Tab,
 } from '@/components/organisms'
+import { slimImages } from '@/lib/clientData'
 import { toLocalDate } from '@/lib/format'
 
 const ShowResults = ({ dog }: { dog: Dog }) => (
@@ -52,7 +53,7 @@ const dogTabs = (dog: Dog): Tab[] =>
             content: (
                 <>
                     <h3>Galerie</h3>
-                    <Gallery images={dog.gallery} />
+                    <Gallery images={slimImages(dog.gallery)} />
                 </>
             ),
         },
@@ -103,7 +104,8 @@ export const DogDetailTemplate = ({ dog }: { dog: Dog }) => (
             <div className="grid gap-6 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-10">
                 <Image
                     image={dog.headImage}
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    priority
+                    sizes="(min-width: 1320px) 628px, (min-width: 768px) 50vw, 100vw"
                     className={`${PORTRAIT} md:col-start-1 md:row-start-1`}
                 />
                 <div className="md:col-start-2 md:row-span-2 md:row-start-1">
@@ -112,7 +114,7 @@ export const DogDetailTemplate = ({ dog }: { dog: Dog }) => (
                 </div>
                 <Image
                     image={dog.standImage}
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1320px) 628px, (min-width: 768px) 50vw, 100vw"
                     className={`${PORTRAIT} md:col-start-1 md:row-start-2 md:self-start`}
                 />
             </div>

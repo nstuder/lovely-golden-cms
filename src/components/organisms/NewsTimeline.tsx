@@ -6,6 +6,9 @@ type NewsEntry = Pick<News, 'title' | 'publishedAt' | 'content'> & {
     id?: string | null
 }
 
+/** 75% of the timeline, which is narrower than a text page. */
+const IMAGE_SIZES = '(min-width: 928px) 641px, (min-width: 768px) 75vw, 100vw'
+
 /** News entries along a vertical line (/aktuelles and litter tabs). */
 export const NewsTimeline = ({ news }: { news?: NewsEntry[] | null }) => (
     <ol className="relative mx-auto max-w-4xl border-l-2 border-plum/70 pl-4 sm:pl-10">
@@ -25,7 +28,10 @@ export const NewsTimeline = ({ news }: { news?: NewsEntry[] | null }) => (
                             {toLocalDate(entry.publishedAt)}
                         </time>
                     </header>
-                    <ContentBlocks content={entry.content} />
+                    <ContentBlocks
+                        content={entry.content}
+                        imageSizes={IMAGE_SIZES}
+                    />
                 </article>
             </li>
         ))}

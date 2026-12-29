@@ -2,6 +2,7 @@ import type {
     Configuration,
     Navigation as NavigationType,
 } from '@/cms/payload-types'
+import { slimImages, slimNavigation } from '@/lib/clientData'
 import { HeaderCarousel } from './HeaderCarousel'
 import { Navigation } from './Navigation'
 
@@ -13,7 +14,7 @@ type Props = {
 /** Navigation + header carousel (partials/header.hbs). */
 export const Header = ({ navigation, configuration }: Props) => (
     <>
-        <Navigation items={navigation.items} />
-        <HeaderCarousel images={configuration.images} />
+        <Navigation items={slimNavigation(navigation.items)} />
+        <HeaderCarousel images={slimImages(configuration.images)} />
     </>
 )

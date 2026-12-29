@@ -11,7 +11,7 @@ export const HomeTemplate = ({ home, news }: Props) => (
     <>
         <h1>{home.title}</h1>
         <section className="container-page text-center">
-            <RichText content={home.content} />
+            <RichText content={home.content} priority />
         </section>
         <section className="container-page mt-12 max-w-3xl">
             <h3>Aktuelles</h3>

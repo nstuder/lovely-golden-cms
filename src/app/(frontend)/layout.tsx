@@ -37,6 +37,14 @@ export default async function FrontendLayout({
     return (
         <html lang="de">
             <head>
+                {/* headings and logo; otherwise only found after the stylesheet */}
+                <link
+                    rel="preload"
+                    href="/assets/fonts/gabrielle-webfont.woff2"
+                    as="font"
+                    type="font/woff2"
+                    crossOrigin="anonymous"
+                />
                 {seo.structuredData && (
                     <script
                         type="application/ld+json"

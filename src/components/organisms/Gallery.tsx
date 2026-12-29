@@ -31,7 +31,14 @@ const THUMB_SIZES =
  * Image grid; a click opens the image in a fullscreen lightbox (native
  * <dialog>: Escape closes it, focus stays inside) with arrow keys and swipe.
  */
-export const Gallery = ({ images }: { images?: Item[] | null }) => {
+export const Gallery = ({
+    images,
+    priority,
+}: {
+    images?: Item[] | null
+    /** gallery at the top of the page: show the first image as early as possible */
+    priority?: boolean
+}) => {
     const items = images ?? []
     const dialog = useRef<HTMLDialogElement>(null)
     const [open, setOpen] = useState(false)
@@ -87,8 +94,13 @@ export const Gallery = ({ images }: { images?: Item[] | null }) => {
                         <Image
                             image={item.image}
                             sizes={THUMB_SIZES}
+                            priority={priority && i === 0}
                             // mobile: whole picture, one per row; larger screens: uniform 4:3 tiles
-                            className="block w-full object-cover sm:aspect-[4/3] opacity-0 transition duration-500 group-hover:scale-105 data-loaded:opacity-100"
+                            className={`block w-full object-cover transition duration-500 group-hover:scale-105 sm:aspect-[4/3] ${
+                                priority && i === 0
+                                    ? ''
+                                    : 'opacity-0 data-loaded:opacity-100'
+                            }`}
                         />
                     </button>
                 ))}

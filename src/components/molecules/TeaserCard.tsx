@@ -5,10 +5,12 @@ type Props = {
     href?: string | null
     title?: string | null
     image?: Media | string | null
+    /** first card of the page: load the image right away */
+    priority?: boolean
 }
 
 /** Linked image with title, used in the dog and litter overviews. */
-export const TeaserCard = ({ href, title, image }: Props) => (
+export const TeaserCard = ({ href, title, image, priority }: Props) => (
     <a
         href={href ?? undefined}
         className="group block overflow-hidden rounded-xl bg-white/70 shadow-lg transition-shadow group-hover:shadow-2xl"
@@ -17,7 +19,8 @@ export const TeaserCard = ({ href, title, image }: Props) => (
         <div className="overflow-hidden">
             <Image
                 image={image}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                priority={priority}
+                sizes="(min-width: 1152px) 544px, (min-width: 768px) 50vw, 100vw"
                 className="block w-full transition-transform duration-500 group-hover:scale-105"
             />
         </div>

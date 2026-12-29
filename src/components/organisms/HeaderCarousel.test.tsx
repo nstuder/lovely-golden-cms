@@ -57,4 +57,16 @@ describe('HeaderCarousel', () => {
         render(<HeaderCarousel images={images.slice(0, 1)} />)
         expect(screen.queryByRole('button')).not.toBeInTheDocument()
     })
+
+    it('loads the other slides only after the page has loaded', () => {
+        const state = vi
+            .spyOn(document, 'readyState', 'get')
+            .mockReturnValue('interactive')
+        render(<HeaderCarousel images={images} />)
+        expect(screen.getAllByRole('img', { hidden: true })).toHaveLength(1)
+        state.mockReturnValue('complete')
+        fireEvent.load(window)
+        expect(screen.getAllByRole('img', { hidden: true })).toHaveLength(3)
+        state.mockRestore()
+    })
 })

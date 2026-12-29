@@ -8,7 +8,10 @@ describe('ResponsiveImage', () => {
         render(<ResponsiveImage image={media('a')} />)
         const img = screen.getByRole('img')
         expect(img).toHaveClass('block', 'mx-auto', 'w-full', 'md:w-3/4')
-        expect(img).toHaveAttribute('sizes', '(min-width: 768px) 75vw, 100vw')
+        expect(img).toHaveAttribute(
+            'sizes',
+            '(min-width: 1152px) 840px, (min-width: 768px) 75vw, 100vw'
+        )
     })
 
     it('takes the rendered width from the caller', () => {

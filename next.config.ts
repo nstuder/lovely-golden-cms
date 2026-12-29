@@ -26,6 +26,18 @@ export const assetCacheHeaders = [
     { key: 'Cache-Control', value: 'public, max-age=2592000' },
 ]
 
+/**
+ * Pages are rendered on every request, but the browser may keep them in memory
+ * for the back button. Next.js would send `no-store`, which forbids that.
+ */
+export const pageCacheHeaders = [
+    { key: 'Cache-Control', value: 'private, no-cache, must-revalidate' },
+]
+
+/** Website pages only: not the admin, API, live preview, static files or files with an extension. */
+export const PAGE_SOURCE =
+    '/((?!admin|api|_next|assets|media|live-preview|healthz)[^.]*)'
+
 const nextConfig: NextConfig = {
     output: 'standalone',
     // hides "X-Powered-By: Next.js, Payload"
@@ -33,6 +45,7 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             { source: '/:path*', headers: securityHeaders },
+            { source: PAGE_SOURCE, headers: pageCacheHeaders },
             { source: '/assets/fonts/:path*', headers: assetCacheHeaders },
             { source: '/assets/img/:path*', headers: assetCacheHeaders },
         ]
@@ -61,4 +74,23 @@ const nextConfig: NextConfig = {
     },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const payloadConfig = withPayload(nextConfig, {
+    devBundleServerPackages: false,
+})
+
+/**
+ * Payload asks for the color scheme with `Critical-CH` on every response.
+ * Chrome then requests the first page twice (about 450 ms on mobile), although
+ * only the admin uses it. So these headers are limited to the admin.
+ */
+export default {
+    ...payloadConfig,
+    async headers() {
+        const all = (await payloadConfig.headers?.()) ?? []
+        return all.map((entry) =>
+            entry.headers.some(({ key }) => key === 'Critical-CH')
+                ? { ...entry, source: '/admin/:path*' }
+                : entry
+        )
+    },
+} satisfies NextConfig

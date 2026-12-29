@@ -5,12 +5,10 @@ type Props = {
     className?: string
 }
 
-/** One dot per slide, the active one is wider. */
+/** One dot per slide, the active one is wider. The clickable area is 24px high and wide. */
 export const CarouselDots = ({ count, active, onSelect, className }: Props) => (
     <div
-        className={['flex justify-center gap-2', className]
-            .filter(Boolean)
-            .join(' ')}
+        className={['flex justify-center', className].filter(Boolean).join(' ')}
     >
         {Array.from({ length: count }, (_, i) => (
             <button
@@ -19,10 +17,16 @@ export const CarouselDots = ({ count, active, onSelect, className }: Props) => (
                 onClick={() => onSelect(i)}
                 aria-label={`Bild ${i + 1}`}
                 aria-current={i === active}
-                className={`h-2 rounded-full bg-white shadow transition-all ${
-                    i === active ? 'w-6' : 'w-2 opacity-60 hover:opacity-90'
-                }`}
-            />
+                className="group grid h-6 min-w-6 place-items-center px-1"
+            >
+                <span
+                    className={`block h-2 rounded-full bg-white shadow transition-all ${
+                        i === active
+                            ? 'w-6'
+                            : 'w-2 opacity-60 group-hover:opacity-90'
+                    }`}
+                />
+            </button>
         ))}
     </div>
 )
